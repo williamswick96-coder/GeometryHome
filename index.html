@@ -323,6 +323,172 @@
                 Welcome to Geometry at Saint Peter the Rock Academy. This portal presents our complete academic year schedule covering Chapters 5 through 12 of <em>Holt Geometry</em>, along with daily assignments, checkpoint dates, examination schedules, and supplemental video resources.
             </p>
 
+<!-- ================================================================== -->
+<!-- Geometry Course Pacing & Progress Chart (D3.js) — Drop-In Section  -->
+<!-- Paste directly into geometry_course_syllabus_portal.html           -->
+<!-- ================================================================== -->
+<script src="https://d3js.org/d3.v7.min.js"></script>
+<style>
+  .geo-seg { transition: filter 0.14s ease; }
+  .geo-seg:hover { filter: brightness(1.18); }
+  .geo-milestone:hover { filter: drop-shadow(0 0 6px currentColor); }
+  @keyframes geoPulseRing { 0% { transform: scale(0.9); opacity: 0.85; } 70%, 100% { transform: scale(1.85); opacity: 0; } }
+  .geo-pulse-ring { transform-box: fill-box; transform-origin: center; animation: geoPulseRing 2s cubic-bezier(0.215,0.61,0.355,1) infinite; }
+</style>
+
+<section id="section-progress" class="bg-slate-900/70 border border-slate-800 rounded-2xl p-4 sm:p-5 backdrop-blur-sm relative overflow-hidden shadow-2xl">
+      <!-- Subtle ambient glow matching syllabus hero -->
+      <div class="absolute -top-16 -right-16 w-56 h-56 bg-sky-500/5 rounded-full blur-3xl pointer-events-none"></div>
+
+      <!-- Header Row -->
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 mb-2 relative z-10">
+        <!-- Left: Triangle Badge, Title & Dynamic Status Pill -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-sky-500/10 border border-sky-500/30 text-sky-400 flex items-center justify-center font-mono font-bold text-sm shrink-0">
+            △
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h2 class="text-sm font-bold text-white tracking-tight">Course Pacing &amp; Progress</h2>
+            <span id="geo-status-pill" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium border bg-sky-500/10 border-sky-500/30 text-sky-300"><span class="w-1.5 h-1.5 rounded-full bg-sky-400 animate-pulse"></span><span>Fall Semester • Week 4 of 23 • Ch. 6: Solid Shapes &amp; 3D Geometry</span></span>
+          </div>
+        </div>
+
+        <!-- Right: Three Compact Inline KPI Pills -->
+        <div class="flex flex-wrap items-center gap-2 font-mono text-[11px]">
+          <div class="px-2.5 py-1 rounded-lg bg-slate-950/80 border border-slate-800 flex items-center gap-1.5">
+            <span class="text-slate-400">Progress</span>
+            <span id="geo-kpi-pct" class="font-bold text-sky-400">14%</span>
+          </div>
+          <div class="px-2.5 py-1 rounded-lg bg-slate-950/80 border border-slate-800 flex items-center gap-1.5">
+            <span class="text-slate-400">Chapters</span>
+            <span id="geo-kpi-ch" class="font-bold text-white">1 / 8 Done</span>
+          </div>
+          <div class="px-2.5 py-1 rounded-lg bg-slate-950/80 border border-slate-800 flex items-center gap-1.5">
+            <span class="text-slate-400">Next</span>
+            <span id="geo-kpi-next" class="font-bold text-emerald-400">Fall Test #1 • Dec 11 (in 7d)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Responsive D3.js SVG Timeline Container (~135px height) -->
+      <div id="geo-chart-container" class="w-full relative z-10 min-h-[135px]"><svg width="934" height="135" viewBox="0 0 934 135" class="w-full h-auto overflow-visible select-none"><defs><pattern id="geo-hatch-amber" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="rgba(69, 26, 3, 0.7)"></rect><line x1="0" y1="0" x2="0" y2="6" stroke="rgba(251, 191, 36, 0.35)" stroke-width="2"></line></pattern><pattern id="geo-hatch-indigo" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="rgba(30, 27, 75, 0.7)"></rect><line x1="0" y1="0" x2="0" y2="6" stroke="rgba(129, 140, 248, 0.3)" stroke-width="2"></line></pattern><pattern id="geo-hatch-emerald" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="rgba(6, 78, 59, 0.55)"></rect><line x1="0" y1="0" x2="0" y2="6" stroke="rgba(52, 211, 153, 0.3)" stroke-width="2"></line></pattern><filter id="geo-sky-glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.5" result="blur"></feGaussianBlur><feMerge><feMergeNode in="blur"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge></filter><linearGradient id="geo-active-ch6" x1="0%" x2="100%" y1="0%" y2="0%"><stop offset="18%" stop-color="#38bdf8"></stop><stop offset="18%" stop-color="rgba(8, 47, 73, 0.9)"></stop></linearGradient></defs><g><text x="14" y="14" text-anchor="start" font-family="JetBrains Mono, monospace" font-size="10px" fill="#94a3b8">Nov</text><line x1="14" x2="14" y1="19" y2="116" stroke="rgba(148, 163, 184, 0.08)" stroke-dasharray="2,3"></line><text x="124.86499667479495" y="14" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10px" fill="#94a3b8">Dec</text><line x1="124.86499667479495" x2="124.86499667479495" y1="19" y2="116" stroke="rgba(148, 163, 184, 0.08)" stroke-dasharray="2,3"></line><text x="274.2917313234316" y="14" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10px" fill="#94a3b8">Jan</text><line x1="274.2917313234316" x2="274.2917313234316" y1="19" y2="116" stroke="rgba(148, 163, 184, 0.08)" stroke-dasharray="2,3"></line><text x="423.71846597206826" y="14" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10px" fill="#94a3b8">Feb</text><line x1="423.71846597206826" x2="423.71846597206826" y1="19" y2="116" stroke="rgba(148, 163, 184, 0.08)" stroke-dasharray="2,3"></line><text x="558.6845488805144" y="14" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10px" fill="#94a3b8">Mar</text><line x1="558.6845488805144" x2="558.6845488805144" y1="19" y2="116" stroke="rgba(148, 163, 184, 0.08)" stroke-dasharray="2,3"></line><text x="707.9104411438706" y="14" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10px" fill="#94a3b8">Apr</text><line x1="707.9104411438706" x2="707.9104411438706" y1="19" y2="116" stroke="rgba(148, 163, 184, 0.08)" stroke-dasharray="2,3"></line><text x="852.5169585457769" y="14" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10px" fill="#94a3b8">May</text><line x1="852.5169585457769" x2="852.5169585457769" y1="19" y2="116" stroke="rgba(148, 163, 184, 0.08)" stroke-dasharray="2,3"></line><line x1="274.2917313234316" x2="274.2917313234316" y1="22" y2="120" stroke="rgba(129, 140, 248, 0.4)" stroke-width="1" stroke-dasharray="3,3"></line><text x="268.2917313234316" y="128" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9px" fill="#64748b">← FALL 2026</text><text x="280.2917313234316" y="128" text-anchor="start" font-family="JetBrains Mono, monospace" font-size="9px" fill="#64748b">SPRING 2027 →</text></g><g><g class="geo-seg cursor-pointer"><rect x="24.640434493460432" y="76" width="75.12347594768343" height="30" rx="6" fill="rgba(14, 165, 233, 0.8)" stroke="rgba(56, 189, 248, 0.55)" stroke-width="1"></rect><text x="62.20217246730215" y="94.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5px" font-weight="700" fill="#f8fafc" pointer-events="none">Ch 5</text></g><g class="geo-seg cursor-pointer"><rect x="101.76391044114386" y="76" width="17.280868986920865" height="30" rx="6" fill="url(#geo-hatch-amber)" stroke="rgba(245, 158, 11, 0.5)" stroke-width="1"></rect></g><g class="geo-seg cursor-pointer"><rect x="125.86499667479495" y="76" width="79.94369319441367" height="30" rx="6" fill="url(#geo-active-ch6)" stroke="#38bdf8" stroke-width="1.6" filter="url(#geo-sky-glow)"></rect><text x="165.83684327200177" y="94.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5px" font-weight="700" fill="#ffffff" pointer-events="none">Ch 6</text></g><g class="geo-seg cursor-pointer"><rect x="207.80868986920862" y="76" width="84.76391044114379" height="30" rx="6" fill="url(#geo-hatch-indigo)" stroke="rgba(99, 102, 241, 0.45)" stroke-width="1"></rect><text x="250.1906450897805" y="94.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5px" font-weight="500" fill="#a5b4fc" pointer-events="none">❄</text></g><g class="geo-seg cursor-pointer"><rect x="294.5726003103524" y="76" width="123.32564841498561" height="30" rx="6" fill="#1e293b" stroke="#334155" stroke-width="1"></rect><text x="356.2354245178452" y="94.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5px" font-weight="500" fill="#94a3b8" pointer-events="none">Ch 7</text></g><g class="geo-seg cursor-pointer"><rect x="429.53868321879844" y="76" width="55.84260696076262" height="30" rx="6" fill="#1e293b" stroke="#334155" stroke-width="1"></rect><text x="457.45998669917975" y="94.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5px" font-weight="500" fill="#94a3b8" pointer-events="none">Ch 8</text></g><g class="geo-seg cursor-pointer"><rect x="497.02172467302154" y="76" width="55.842606960762566" height="30" rx="6" fill="#1e293b" stroke="#334155" stroke-width="1"></rect><text x="524.9430281534028" y="94.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5px" font-weight="500" fill="#94a3b8" pointer-events="none">Ch 9</text></g><g class="geo-seg cursor-pointer"><rect x="564.5047661272445" y="76" width="89.38328530259366" height="30" rx="6" fill="#1e293b" stroke="#334155" stroke-width="1"></rect><text x="609.1964087785414" y="94.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5px" font-weight="500" fill="#94a3b8" pointer-events="none">Ch 10</text></g><g class="geo-seg cursor-pointer"><rect x="665.5284859232986" y="76" width="65.4830414542231" height="30" rx="6" fill="url(#geo-hatch-emerald)" stroke="rgba(52, 211, 153, 0.45)" stroke-width="1"></rect><text x="698.2700066504101" y="94.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5px" font-weight="500" fill="#6ee7b7" pointer-events="none">☀</text></g><g class="geo-seg cursor-pointer"><rect x="733.0115273775217" y="76" width="41.381955220571854" height="30" rx="6" fill="#1e293b" stroke="#334155" stroke-width="1"></rect><text x="753.7025049878076" y="94.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5px" font-weight="500" fill="#94a3b8" pointer-events="none">Ch 11</text></g><g class="geo-seg cursor-pointer"><rect x="776.3934825980936" y="76" width="26.92130348038131" height="30" rx="6" fill="#1e293b" stroke="#334155" stroke-width="1"></rect><text x="789.8541343382842" y="94.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9px" font-weight="500" fill="#94a3b8" pointer-events="none">Ch 12</text></g><g class="geo-seg cursor-pointer"><rect x="805.3147860784749" y="76" width="94.4043449346043" height="30" rx="6" fill="#1e293b" stroke="#334155" stroke-width="1"></rect><text x="852.516958545777" y="94.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5px" font-weight="500" fill="#94a3b8" pointer-events="none">Rev</text></g><g class="geo-seg cursor-pointer"><rect x="901.7191310130792" y="76" width="12.460651740190656" height="30" rx="6" fill="#1e293b" stroke="#334155" stroke-width="1"></rect></g></g><g><g class="geo-milestone cursor-pointer" transform="translate(173.0671691420971, 56)" style="color: rgb(52, 211, 153);"><line x1="0" x2="0" y1="7" y2="20" stroke="#34d399" stroke-opacity="0.75" stroke-dasharray="2,2"></line><circle r="6" fill="none" stroke="#34d399" stroke-width="1.6" class="geo-pulse-ring"></circle><rect x="-4.5" y="-4.5" width="9" height="9" rx="1.5" transform="rotate(45)" fill="#080c14" stroke="#34d399" stroke-width="1.8"></rect></g><g class="geo-milestone cursor-pointer" transform="translate(201.98847262247838, 56)" style="color: rgb(52, 211, 153);"><line x1="0" x2="0" y1="7" y2="20" stroke="#34d399" stroke-opacity="0.35" stroke-dasharray="2,2"></line><rect x="-4.5" y="-4.5" width="9" height="9" rx="1.5" transform="rotate(45)" fill="#080c14" stroke="#34d399" stroke-width="1.8"></rect></g><g class="geo-milestone cursor-pointer" transform="translate(442.9993349589891, 56)" style="color: rgb(52, 211, 153);"><line x1="0" x2="0" y1="7" y2="20" stroke="#34d399" stroke-opacity="0.35" stroke-dasharray="2,2"></line><rect x="-4.5" y="-4.5" width="9" height="9" rx="1.5" transform="rotate(45)" fill="#080c14" stroke="#34d399" stroke-width="1.8"></rect></g><g class="geo-milestone cursor-pointer" transform="translate(544.2238971403236, 56)" style="color: rgb(52, 211, 153);"><line x1="0" x2="0" y1="7" y2="20" stroke="#34d399" stroke-opacity="0.35" stroke-dasharray="2,2"></line><rect x="-4.5" y="-4.5" width="9" height="9" rx="1.5" transform="rotate(45)" fill="#080c14" stroke="#34d399" stroke-width="1.8"></rect></g><g class="geo-milestone cursor-pointer" transform="translate(630.7869651961871, 56)" style="color: rgb(52, 211, 153);"><line x1="0" x2="0" y1="7" y2="20" stroke="#34d399" stroke-opacity="0.35" stroke-dasharray="2,2"></line><rect x="-4.5" y="-4.5" width="9" height="9" rx="1.5" transform="rotate(45)" fill="#080c14" stroke="#34d399" stroke-width="1.8"></rect></g><g class="geo-milestone cursor-pointer" transform="translate(900.7191310130792, 56)" style="color: rgb(192, 132, 252);"><line x1="0" x2="0" y1="7" y2="20" stroke="#c084fc" stroke-opacity="0.35" stroke-dasharray="2,2"></line><rect x="-5" y="-5" width="10" height="10" rx="1.5" transform="rotate(45)" fill="#080c14" stroke="#c084fc" stroke-width="1.8"></rect></g><g class="geo-milestone cursor-pointer" transform="translate(910.3595655065396, 56)" style="color: rgb(251, 191, 36);"><line x1="0" x2="0" y1="7" y2="20" stroke="#fbbf24" stroke-opacity="0.35" stroke-dasharray="2,2"></line><rect x="-5" y="-5" width="10" height="10" rx="1.5" transform="rotate(45)" fill="#080c14" stroke="#fbbf24" stroke-width="1.8"></rect></g></g><g pointer-events="none"><line x1="139.3256484149856" x2="139.3256484149856" y1="38" y2="114" stroke="#38bdf8" stroke-width="1.8" filter="url(#geo-sky-glow)"></line><rect x="116.07564841498561" y="22" width="46.5" height="16" rx="8" fill="#38bdf8"></rect><text x="139.3256484149856" y="33" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9px" font-weight="800" fill="#080c14">TODAY</text></g></svg></div>
+
+      <!-- Compact Bottom Legend Strip -->
+      <div class="mt-2 pt-2.5 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 text-[10.5px] text-slate-400 relative z-10">
+        <div class="flex flex-wrap items-center gap-x-3.5 gap-y-1">
+          <span class="inline-flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-sm bg-sky-500/85 inline-block"></span>
+            Completed
+          </span>
+          <span class="inline-flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-sm bg-sky-400 ring-1 ring-sky-300 inline-block"></span>
+            In Progress
+          </span>
+          <span class="inline-flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-sm bg-slate-800 border border-slate-600 inline-block"></span>
+            Upcoming
+          </span>
+          <span class="inline-flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-sm bg-indigo-950 border border-indigo-400/60 inline-block"></span>
+            Break
+          </span>
+          <span class="inline-flex items-center gap-1.5">
+            <span class="w-2 h-2 rotate-45 bg-emerald-400 inline-block ml-0.5"></span>
+            In-Class Test
+          </span>
+          <span class="inline-flex items-center gap-1.5">
+            <span class="w-2 h-2 rotate-45 bg-purple-400 inline-block ml-0.5"></span>
+            Final Exam
+          </span>
+        </div>
+        <span class="font-mono text-[10px] text-slate-500 hidden sm:inline">Hover segments or diamonds for details</span>
+      </div>
+    </section>
+
+<div id="geo-tooltip" role="tooltip" class="fixed z-50 pointer-events-none opacity-0 transition-opacity duration-100 bg-slate-950/95 text-slate-100 rounded-xl shadow-2xl border border-slate-700/90 p-3 w-72 max-w-[90vw] backdrop-blur-md" style="left:-9999px;top:-9999px;"></div>
+
+<script>
+(function() {
+  const parseLocal = iso => { const [y,m,d] = iso.split('-').map(Number); return new Date(y, m-1, d, 12, 0, 0); };
+  const MS = 86400000, C_START = parseLocal('2026-11-10'), C_END = parseLocal('2027-05-13'), D_START = parseLocal('2026-11-08'), D_END = parseLocal('2027-05-15'), SPLIT = parseLocal('2027-01-01');
+  const SEGMENTS = [{"id":"ch5","shortLabel":"Ch 5","title":"Ch. 5: Triangles, Distance & Probability","weeks":"Weeks 1–3","weekStart":1,"weekEnd":3,"start":"2026-11-10","end":"2026-11-25","semester":"Fall","type":"chapter","chNum":5,"sections":"Sec 5-4 to 5-8: Pythagorean Theorem, Special Triangles, Distance Formula, Coordinate Proofs, Geometric Probability, Ch. 5 Checkpoint."},{"id":"thx","shortLabel":"🦃","title":"Thanksgiving Break","weeks":"Holiday","weekStart":null,"weekEnd":null,"start":"2026-11-26","end":"2026-11-29","semester":"Break","type":"break","breakTone":"amber","chNum":null,"sections":"No Class — Thanksgiving Break Holiday (Thu, Nov 26)."},{"id":"ch6","shortLabel":"Ch 6","title":"Ch. 6: Solid Shapes & 3D Geometry","weeks":"Weeks 4–6","weekStart":4,"weekEnd":6,"start":"2026-12-01","end":"2026-12-17","semester":"Fall","type":"chapter","chNum":6,"sections":"Sec 6-1 to 6-6: Solid Shapes, Spatial Relationships, Prisms, 3D Coordinates, Lines & Planes, Perspective Drawings, Ch. 6 Checkpoint."},{"id":"wbrk","shortLabel":"❄","title":"Winter Break","weeks":"Recess","weekStart":null,"weekEnd":null,"start":"2026-12-18","end":"2027-01-04","semester":"Break","type":"break","breakTone":"indigo","chNum":null,"sections":"Semester Winter Break (Dec 18, 2026 – Jan 4, 2027). Classes resume Jan 5."},{"id":"ch7","shortLabel":"Ch 7","title":"Ch. 7: Surface Area & Volume","weeks":"Weeks 7–10","weekStart":7,"weekEnd":10,"start":"2027-01-05","end":"2027-01-30","semester":"Spring","type":"chapter","chNum":7,"sections":"Sec 7-1 to 7-7: Prisms, Pyramids, Cylinders, Cones, Spheres, 3D Symmetry, Ch. 7 Checkpoint."},{"id":"ch8","shortLabel":"Ch 8","title":"Ch. 8: Similarity & Proportions","weeks":"Weeks 11–12","weekStart":11,"weekEnd":12,"start":"2027-02-02","end":"2027-02-13","semester":"Spring","type":"chapter","chNum":8,"sections":"Sec 8-1 to 8-6: Dilations, Similar Polygons, AA/SSS/SAS Postulates, Side-Splitting, Indirect Measurement, Area/Volume Ratios, Ch. 8 Checkpoint."},{"id":"ch9","shortLabel":"Ch 9","title":"Ch. 9: Circles","weeks":"Weeks 13–14","weekStart":13,"weekEnd":14,"start":"2027-02-16","end":"2027-02-27","semester":"Spring","type":"chapter","chNum":9,"sections":"Sec 9-1 to 9-6: Chords, Arcs, Tangents, Inscribed Angles, Secants, Segments, Circles in Coordinate Plane, Ch. 9 Checkpoint."},{"id":"ch10","shortLabel":"Ch 10","title":"Ch. 10: Trigonometry & Vectors","weeks":"Weeks 15–17","weekStart":15,"weekEnd":17,"start":"2027-03-02","end":"2027-03-20","semester":"Spring","type":"chapter","chNum":10,"sections":"Sec 10-1 to 10-7: Trig Ratios, Law of Sines, Law of Cosines, Vectors, Coordinate Rotations, Ch. 10 Checkpoint."},{"id":"sbrk","shortLabel":"☀","title":"Spring Break","weeks":"Break","weekStart":null,"weekEnd":null,"start":"2027-03-23","end":"2027-04-05","semester":"Break","type":"break","breakTone":"emerald","chNum":null,"sections":"Spring Break (Mar 23 – Apr 5, 2027). No Classes."},{"id":"ch11","shortLabel":"Ch 11","title":"Ch. 11: Alternative & Fractal Geometry","weeks":"Weeks 18–19","weekStart":18,"weekEnd":19,"start":"2027-04-06","end":"2027-04-14","semester":"Spring","type":"chapter","chNum":11,"sections":"Sec 11-1 to 11-6: Golden Connections, Taxicab Geometry, Graph Theory, Topology, Fractals, Ch. 11 Checkpoint."},{"id":"ch12","shortLabel":"Ch 12","title":"Ch. 12: Logic & Reasoning","weeks":"Weeks 19–20","weekStart":19,"weekEnd":20,"start":"2027-04-15","end":"2027-04-20","semester":"Spring","type":"chapter","chNum":12,"sections":"Sec 12-3 & 12-5: If-Then Statements, Computer Logic, Ch. 12 Checkpoint."},{"id":"rev","shortLabel":"Rev","title":"Review & Mock Exams","weeks":"Weeks 20–22","weekStart":20,"weekEnd":22,"start":"2027-04-21","end":"2027-05-10","semester":"Spring","type":"review","chNum":null,"sections":"Cumulative Final Review Parts 1–4, Mock Exam & Diagnostic Review, Comprehensive Q&A."},{"id":"fin","shortLabel":"Fin","title":"Final Exams","weeks":"Week 23","weekStart":23,"weekEnd":23,"start":"2027-05-11","end":"2027-05-13","semester":"Spring","type":"final","chNum":null,"sections":"Final Exam Part 1 (May 11) & Final Exam Part 2 / Last Day of Class (May 13)."}].map(s => ({...s, startDate: parseLocal(s.start), endDate: parseLocal(s.end)}));
+  const MILESTONES = [{"id":"ft1","name":"Fall Test #1","short":"Fall Test #1","date":"2026-12-11","displayDate":"Dec 11, 2026","topics":"Ch. 5 (Sec 5-4 to 5-8) & early Ch. 6","type":"test","color":"#34d399"},{"id":"ft2","name":"Fall Test #2 / Midterm","short":"Midterm Exam","date":"2026-12-17","displayDate":"Dec 17, 2026","topics":"Ch. 5–6 & Ch. 6 Checkpoint","type":"test","color":"#34d399"},{"id":"st1","name":"Spring Test #1","short":"Spring Test #1","date":"2027-02-05","displayDate":"Feb 5, 2027","topics":"Sec 8-3 Triangle Similarity (AA/SSS/SAS)","type":"test","color":"#34d399"},{"id":"st2","name":"Spring Test #2","short":"Spring Test #2","date":"2027-02-26","displayDate":"Feb 26, 2027","topics":"Ch. 9 Checkpoint & Spring Test #2","type":"test","color":"#34d399"},{"id":"st3","name":"Spring Test #3","short":"Spring Test #3","date":"2027-03-16","displayDate":"Mar 16, 2027","topics":"Chapters 8–10 Comprehensive","type":"test","color":"#34d399"},{"id":"fin1","name":"Final Exam Part 1","short":"Final Pt 1","date":"2027-05-11","displayDate":"May 11, 2027","topics":"In-Class Cumulative Assessment (Pt 1)","type":"final","color":"#c084fc"},{"id":"fin2","name":"Final Exam Part 2","short":"Final Pt 2","date":"2027-05-13","displayDate":"May 13, 2027","topics":"Final Exam Part 2 & Last Day of Class","type":"final","color":"#fbbf24"}].map(m => ({...m, dateObj: parseLocal(m.date)}));
+  const fmtS = d3.timeFormat('%b %-d'), fmtF = d3.timeFormat('%b %-d, %Y'), dDiff = (a,b) => Math.round((a-b)/MS);
+  const now = new Date(), TODAY = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 12, 0, 0);
+  const tip = document.getElementById('geo-tooltip');
+  const posTip = e => { const r = tip.getBoundingClientRect(); let l = e.clientX+12, t = e.clientY-r.height-12; if(l+r.width>window.innerWidth-10) l=e.clientX-r.width-12; if(l<10) l=10; if(t<10) t=e.clientY+12; tip.style.left=l+'px'; tip.style.top=t+'px'; };
+  const showTip = (e, h) => { tip.innerHTML = h; tip.style.opacity = '1'; posTip(e); };
+  const hideTip = () => { tip.style.opacity = '0'; tip.style.left = '-9999px'; };
+
+  function render() {
+    let tot=0, elap=0, act=null, chDone=0;
+    SEGMENTS.forEach(s => {
+      const dur = Math.max(1, dDiff(s.endDate, s.startDate)+1), done = TODAY > s.endDate, cur = TODAY >= s.startDate && TODAY <= s.endDate;
+      if (cur) act = s;
+      if (s.type !== 'break') { tot += dur; if (done) elap += dur; else if (cur) elap += Math.min(dur, Math.max(0.5, dDiff(TODAY, s.startDate)+0.5)); }
+      if (s.type === 'chapter' && done) chDone++;
+    });
+    document.getElementById('geo-kpi-pct').textContent = Math.min(100, Math.max(0, Math.round((elap/tot)*100))) + '%';
+    document.getElementById('geo-kpi-ch').textContent = chDone + ' / 8 Done';
+    const nextM = MILESTONES.find(m => m.dateObj >= TODAY);
+    const nextEl = document.getElementById('geo-kpi-next');
+    if (nextM) { const d = dDiff(nextM.dateObj, TODAY); nextEl.textContent = nextM.short + ' • ' + fmtS(nextM.dateObj) + (d===0?' (Today)':' (in '+d+'d)'); nextEl.className = 'font-bold ' + (nextM.type==='final'?'text-purple-400':'text-emerald-400'); }
+    else { nextEl.textContent = 'All Complete'; nextEl.className = 'font-bold text-purple-400'; }
+    const pill = document.getElementById('geo-status-pill');
+    const stTxt = TODAY < C_START ? 'Pre-Course • Starts Nov 10 (in ' + dDiff(C_START, TODAY) + 'd)' : TODAY > C_END ? 'Course Complete • 23 of 23 Weeks' : act ? (act.type==='break' ? act.title + ' • No Classes' : act.semester + ' Semester • ' + act.weeks + ' • ' + act.title) : 'In Session';
+    pill.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-sky-400 animate-pulse"></span><span>' + stTxt + '</span>';
+
+    const node = document.getElementById('geo-chart-container'), W = Math.max(320, Math.floor(node.getBoundingClientRect().width || 900)), H = 135, pL = 14, pR = 14, mY = 56, bY = 76, bH = 30;
+    const xS = d3.scaleTime().domain([D_START, D_END]).range([pL, W - pR]);
+    const svg = d3.select(node).html('').append('svg').attr('width', W).attr('height', H).attr('viewBox', '0 0 '+W+' '+H).attr('class', 'w-full h-auto overflow-visible select-none');
+    const defs = svg.append('defs');
+    const addH = (id,bg,st) => { const p = defs.append('pattern').attr('id',id).attr('width',6).attr('height',6).attr('patternUnits','userSpaceOnUse').attr('patternTransform','rotate(45)'); p.append('rect').attr('width',6).attr('height',6).attr('fill',bg); p.append('line').attr('x1',0).attr('y1',0).attr('x2',0).attr('y2',6).attr('stroke',st).attr('stroke-width',2); };
+    addH('geo-hatch-amber','rgba(69,26,3,0.7)','rgba(251,191,36,0.35)'); addH('geo-hatch-indigo','rgba(30,27,75,0.7)','rgba(129,140,248,0.3)'); addH('geo-hatch-emerald','rgba(6,78,59,0.55)','rgba(52,211,153,0.3)');
+    const gl = defs.append('filter').attr('id','geo-sky-glow').attr('x','-30%').attr('y','-30%').attr('width','160%').attr('height','160%');
+    gl.append('feGaussianBlur').attr('stdDeviation','2.5').attr('result','b'); const fm = gl.append('feMerge'); fm.append('feMergeNode').attr('in','b'); fm.append('feMergeNode').attr('in','SourceGraphic');
+
+    ['2026-11-08','2026-12-01','2027-01-01','2027-02-01','2027-03-01','2027-04-01','2027-05-01'].map(parseLocal).forEach((md, i) => {
+      const mx = xS(md);
+      svg.append('text').attr('x',mx).attr('y',14).attr('text-anchor',i===0?'start':'middle').attr('font-family','JetBrains Mono,monospace').attr('font-size','10px').attr('fill','#94a3b8').text(d3.timeFormat('%b')(md));
+    });
+    const spX = xS(SPLIT);
+    svg.append('line').attr('x1',spX).attr('x2',spX).attr('y1',22).attr('y2',bY+bH+14).attr('stroke','rgba(129,140,248,0.4)').attr('stroke-dasharray','3,3');
+
+    SEGMENTS.forEach(s => {
+      const x0 = xS(s.startDate), x1 = xS(new Date(s.endDate.getTime()+MS)), bx = x0+1, bw = Math.max(5, x1-x0-2);
+      const brk = s.type==='break', done = TODAY > s.endDate, cur = TODAY >= s.startDate && TODAY <= s.endDate;
+      let fill='#1e293b', stroke='#334155', sw=1, tc='#94a3b8';
+      if (brk) { fill='url(#geo-hatch-'+s.breakTone+')'; stroke='rgba(129,140,248,0.45)'; tc='#a5b4fc'; }
+      else if (done) { fill='rgba(14,165,233,0.8)'; stroke='rgba(56,189,248,0.55)'; tc='#f8fafc'; }
+      else if (cur) { const p = Math.round(((TODAY-s.startDate)/((s.endDate.getTime()+MS)-s.startDate))*100); const gr = defs.append('linearGradient').attr('id','g-'+s.id); gr.append('stop').attr('offset',p+'%').attr('stop-color','#38bdf8'); gr.append('stop').attr('offset',p+'%').attr('stop-color','rgba(8,47,73,0.9)'); fill='url(#g-'+s.id+')'; stroke='#38bdf8'; sw=1.6; tc='#fff'; }
+      const g = svg.append('g').attr('class','geo-seg cursor-pointer');
+      g.append('rect').attr('x',bx).attr('y',bY).attr('width',bw).attr('height',bH).attr('rx',6).attr('fill',fill).attr('stroke',stroke).attr('stroke-width',sw).attr('filter',cur?'url(#geo-sky-glow)':null);
+      if (bw>=26) g.append('text').attr('x',bx+bw/2).attr('y',bY+bH/2+3.5).attr('text-anchor','middle').attr('font-family','JetBrains Mono,monospace').attr('font-size',bw<38?'9px':'10.5px').attr('font-weight',cur||done?'700':'500').attr('fill',tc).attr('pointer-events','none').text(s.shortLabel);
+      g.on('mouseenter', e => showTip(e, '<div class="text-xs font-bold text-white">'+s.title+'</div><div class="text-[11px] font-mono text-sky-300 mt-1">'+s.semester+' • '+s.weeks+'</div><div class="text-[11px] font-mono text-slate-400">'+fmtS(s.startDate)+' – '+fmtF(s.endDate)+'</div><p class="mt-2 pt-2 border-t border-slate-800 text-[11px] text-slate-300">'+s.sections+'</p>')).on('mousemove', posTip).on('mouseleave', hideTip);
+    });
+
+    MILESTONES.forEach(ms => {
+      const mx = xS(ms.dateObj), past = TODAY > ms.dateObj, isNext = nextM && ms.id === nextM.id;
+      const g = svg.append('g').attr('class','geo-milestone cursor-pointer').style('color',ms.color).attr('transform','translate('+mx+','+mY+')');
+      g.append('line').attr('x1',0).attr('x2',0).attr('y1',7).attr('y2',bY-mY).attr('stroke',ms.color).attr('stroke-opacity',isNext?0.75:0.35).attr('stroke-dasharray','2,2');
+      if (isNext) g.append('circle').attr('r',6).attr('fill','none').attr('stroke',ms.color).attr('stroke-width',1.6).attr('class','geo-pulse-ring');
+      const sz = ms.type==='final'?10:9;
+      g.append('rect').attr('x',-sz/2).attr('y',-sz/2).attr('width',sz).attr('height',sz).attr('rx',1.5).attr('transform','rotate(45)').attr('fill',past?ms.color:'#080c14').attr('stroke',ms.color).attr('stroke-width',1.8);
+      g.on('mouseenter', e => showTip(e, '<div class="text-xs font-bold text-white">'+ms.name+'</div><div class="text-[11px] font-mono mt-1" style="color:'+ms.color+'">'+ms.displayDate+'</div><p class="mt-1.5 pt-1.5 border-t border-slate-800 text-[11px] text-slate-300">'+ms.topics+'</p>')).on('mousemove', posTip).on('mouseleave', hideTip);
+    });
+
+    if (TODAY >= D_START && TODAY <= D_END) {
+      const tx = xS(TODAY), pW = 48, pX = Math.max(pL, Math.min(W-pR-pW, tx-pW/2));
+      svg.append('line').attr('x1',tx).attr('x2',tx).attr('y1',38).attr('y2',bY+bH+8).attr('stroke','#38bdf8').attr('stroke-width',1.8).attr('filter','url(#geo-sky-glow)');
+      svg.append('rect').attr('x',pX).attr('y',22).attr('width',pW).attr('height',16).attr('rx',8).attr('fill','#38bdf8');
+      svg.append('text').attr('x',pX+pW/2).attr('y',33).attr('text-anchor','middle').attr('font-family','JetBrains Mono,monospace').attr('font-size','9px').attr('font-weight','800').attr('fill','#080c14').text('TODAY');
+    }
+  }
+  render();
+  new ResizeObserver(render).observe(document.getElementById('geo-chart-container'));
+})();
+</script>
+            
             <h2>Assessment &amp; Routine</h2>
             <p>
                 In-class instruction takes place twice weekly every Tuesday and Thursday, where attendance and active participation during demonstrations are required. Focused daily homework problem sets out of <em>Holt Geometry</em> are scheduled for Wednesday, Friday, Saturday, and Monday. Chapter Checkpoint assignments are completed on Mondays following each chapter's completion.
